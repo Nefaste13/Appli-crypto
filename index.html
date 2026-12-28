@@ -52,6 +52,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:
 <div class="bar"><input id="sym" list="coins" value="BTC" aria-label="Crypto"><datalist id="coins"><option>BTC<option>ETH<option>SOL<option>XRP<option>BNB<option>ADA<option>DOGE<option>AVAX<option>LINK<option>HYPE<option>TAO<option>ZEC<option>AAVE</datalist>
 <select id="tf" aria-label="Période"><option value="1m">1 min</option><option value="5m" selected>5 min</option><option value="15m">15 min</option><option value="30m">30 min</option><option value="1H">1 h</option><option value="4H">4 h</option><option value="1Dutc">1 jour</option></select></div>
 <div id="tabs" role="tablist"></div>
+<section class="home"><h2>Mon OKX</h2><div id="ox" class="mut">Non connecté.</div><div class="tools"><button id="oxc">Connecter</button><button id="oxh">Masquer / afficher</button></div></section>
 <section class="home"><h2>Favoris</h2><div id="msg" class="mut">Appui long sur une ligne pour la déplacer.</div><div id="list"></div></section>
 <div class="det top"><button id="back2" aria-label="Retour">←</button><b id="title"></b><button id="star" aria-label="Favori">★</button><button id="big" aria-label="Agrandir">⤢</button></div>
 <section class="det hero"><div id="price" class="mut">Chargement…</div><div id="ring"><div><div id="verdict" class="big">–</div></div></div><p id="detail" class="mut"></p></section>
@@ -328,5 +329,22 @@ const show=()=>{msg.textContent='';document.body.append(box)};
 btn.onclick=auth;
 document.addEventListener('visibilitychange',()=>{if(asking)return;if(document.hidden){if(id)show()}else if(box.isConnected)setTimeout(auth,200)});
 show();setTimeout(auth,200)})();
+</script>
+<script>
+(()=>{const $=i=>document.getElementById(i),get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let hide=get('oxh')==='1',data;
+const n=x=>hide?'••••':x.toLocaleString('fr-FR',{maximumSignificantDigits:8});
+function draw(){const el=$('ox');if(!data)return;el.textContent='';
+const row=(a,b)=>{const d=document.createElement('div');d.className='row';const x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;d.append(x,y);el.append(d)};
+row('Valeur totale (USD)',n(data.total));Object.entries(data.coins).filter(c=>c[1]>0).forEach(c=>row(c[0],n(c[1])))}
+async function load(){const u=get('oxu'),t=get('oxt');if(!u||!t||document.hidden)return;
+try{const r=await fetch(u,{headers:{Authorization:'Bearer '+t},cache:'no-store'});if(r.status===401)throw Error('mot de passe refusé');const j=await r.json();if(j.error)throw Error(j.error);data=j;draw()}
+catch(e){data=null;$('ox').textContent='Erreur : '+e.message}}
+$('oxc').onclick=()=>{const u=prompt('Adresse de votre Worker (https://…workers.dev)',get('oxu'));if(u===null)return;
+const t=prompt('Mot de passe de l’application (APP_TOKEN)');if(t===null)return;
+if(u&&!u.startsWith('https://'))return void($('ox').textContent='L’adresse doit commencer par https://');
+set('oxu',u.trim());set('oxt',t.trim());data=null;$('ox').textContent=u?'Chargement…':'Non connecté.';load()};
+$('oxh').onclick=()=>{hide=!hide;set('oxh',hide?'1':'0');draw()};
+load();setInterval(load,10000)})();
 </script>
 </body></html>
