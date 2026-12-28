@@ -313,4 +313,19 @@ $('go').onclick=analyse;$('tf').onchange=()=>{analyse();candleLive();scan()};mar
 b.onclick=()=>{if($('tf').value===o.value)return;$('tf').value=o.value;store('tf',o.value);sel();$('tf').onchange()};$('tabs').append(b)});
 const sel=()=>[...$('tabs').children].forEach(b=>{const a=b.dataset.v===$('tf').value;b.className=a?'on':'';b.setAttribute('aria-selected',a)});const v=store('tf');if(v&&v!==$('tf').value){$('tf').value=v;$('tf').onchange()}sel()}if(hasDom){onhashchange=page;page();globe();setInterval(flows,200);$('back2').onclick=()=>location.hash='';$('big').onclick=()=>$('tv').classList.toggle('max')}setInterval(()=>{markets();if(!busy&&!document.hidden&&(!hasDom||isD()))analyse()},250);
 if(typeof navigator!='undefined'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+</script><script>
+(()=>{if(!window.PublicKeyCredential)return;
+let id;try{id=localStorage.getItem('lock')}catch(e){return}
+if(id==='non')return;
+const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:99;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center';
+box.innerHTML='<b style="font-size:22px">🔒 Boussole</b><p></p><button style="padding:16px 28px;border-radius:30px;background:#1976ff;border:0;color:#fff;font-weight:700"></button><button style="background:none;border:0;color:#888">Plus tard</button>';
+const [msg,main,later]=[...box.children].slice(1),rnd=()=>crypto.getRandomValues(new Uint8Array(32));
+const show=()=>{msg.textContent=id?'Application verrouillée':'Protéger l’application avec votre empreinte ?';main.textContent=id?'Déverrouiller':'Activer l’empreinte';later.hidden=!!id;document.body.append(box)};
+let asking=false;main.onclick=async()=>{asking=true;try{if(id){await navigator.credentials.get({publicKey:{challenge:rnd(),userVerification:'required',allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(id),c=>c.charCodeAt(0))}]}})}
+else{const c=await navigator.credentials.create({publicKey:{challenge:rnd(),rp:{name:'Boussole'},user:{id:rnd(),name:'boussole',displayName:'Boussole'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'}}});
+id=btoa(String.fromCharCode(...new Uint8Array(c.rawId)));localStorage.setItem('lock',id)}box.remove()}catch(e){msg.textContent='Échec ou annulation. Réessayez.'}finally{asking=false}};
+later.onclick=()=>box.remove();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&id&&!asking)show()});
+show()})();
+</script>
+</body></html>
