@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Boussole</title><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json?v=3"><link rel="icon" href="icon-192.png?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Boussole</title><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json?v=4"><link rel="icon" href="icon-192.png?v=4"><link rel="apple-touch-icon" href="icon-192.png?v=4">
 <link rel="preconnect" href="https://www.okx.com" crossorigin><link rel="preconnect" href="https://static.okx.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>:root{--bg:#000;--s1:#121316;--s2:#1c1e23;--ln:#ffffff12;--ink:#fff;--mut:#8f949e;--buy:#25c98a;--sell:#ff4f78;--ac:#4aa8ff;color-scheme:dark}
@@ -381,15 +381,15 @@ function drawEntries(){const b=$('st5');if(!b)return;const a=favs.map(c=>[c,entr
 a.forEach(([c,o])=>{const x=el('button','li','',b);x.style.cssText='width:100%;text-align:left';x.innerHTML=`${logo(c)}<span style="flex:1"><b>${c}</b><br><span class="mut">${o.w}</span></span><span class="bd buy" style="width:70px">ACHAT<b>Tend.</b></span>`;x.onclick=()=>open(c)})}
 
 // ---------- preuve : reussite reelle des signaux sur 1500 bougies, frais deduits, sans chevauchement ----------
-const PR={};
-function proof(i,tf){const key=i+tf,p=PR[key];if(p)return p.done?p:null;const o=PR[key]={};(async()=>{try{const k=(await candles(i,tf,1500)).slice(0,-1),d=prep(k),n=d.c.length;let N=0,W=0,R=0,mv=0,q=0;
+const PR=(o=>{for(const k in o)if(!(Date.now()-o[k].at<216e5))delete o[k];return o})(store('pr')||{});
+function proof(i,tf){const key=i+tf,p=PR[key];if(p&&!(p.fail&&Date.now()-p.at>2e4))return p.done?p:null;const o=PR[key]={};(async()=>{const said=()=>{lastSig='';if(S.page==='c')coinTick();S.onProof&&S.onProof()};for(let go=0;go<3;go++)try{const k=(await candles(i,tf,1500)).slice(0,-1),d=prep(k),n=d.c.length;let N=0,W=0,R=0,mv=0,q=0;
 for(let j=200;j<n-7;){if(j%60===0)await wait(0);const x=score(votes(d,j)),g=x>=60?1:x<=40?-1:0;if(!g){j++;continue}const z=100*g*(d.c[j+7]/d.c[j]-1)-FEE;N++;W+=z>0;R+=z;j+=7}
-for(let j=0;j<n-7;j+=7){mv+=100*Math.abs(d.c[j+7]/d.c[j]-1);q++}Object.assign(o,{done:1,N,w:N?100*W/N:0,r:N?R/N:0,mv:q?mv/q:0});lastSig='';if(S.page==='c')coinTick();S.onProof&&S.onProof()}catch(e){delete PR[key]}})();return null}
+for(let j=0;j<n-7;j+=7){mv+=100*Math.abs(d.c[j+7]/d.c[j]-1);q++}Object.assign(o,{done:1,N,w:N?100*W/N:0,r:N?R/N:0,mv:q?mv/q:0,at:Date.now()});const sv={};for(const k in PR)if(PR[k].done)sv[k]=PR[k];store('pr',sv);said();return}catch(e){await wait(800*(go+1))}Object.assign(o,{fail:1,at:Date.now()});said()})();return null}
 const verdict=m=>m.pct<60?['Attendre','']:m.up?['Acheter','buy']:['Vendre','sell'];
-function checks(i,tf,m){const t=trend(i),p=proof(i,tf),L=[];
+function checks(i,tf,m){const t=trend(i),p=proof(i,tf),L=[],no=PR[i+tf]?.fail?'indisponible':'calcul…';
 L.push(t?[t.up===m.up&&m.pct>=60?1:t.up?0:-1,'Tendance de fond',trendTxt(t),t.up?'Le prix est au-dessus de sa moyenne 50 jours.':'Le prix est sous sa moyenne 50 jours : acheter ici, c’est aller contre la tendance.']:[0,'Tendance de fond','calcul…','']);
-L.push(p?p.N<20?[0,'Réussite mesurée','trop peu de cas','']:[p.r>0?1:-1,'Réussite mesurée',`${pc(p.w,0)} % sur ${p.N}`,`Résultat moyen ${sg(p.r)} par trade, frais déduits.`]:[0,'Réussite mesurée','calcul…','']);
-L.push(p?[p.mv>FEE*4?1:p.mv<FEE*2.5?-1:0,'Mouvement contre frais',`${pc(p.mv)} %`,`Mouvement habituel sur 7 bougies, pour ${pc(FEE,1)} % de frais aller-retour.`]:[0,'Mouvement contre frais','calcul…','']);
+L.push(p?p.N<20?[0,'Réussite mesurée','trop peu de cas','']:[p.r>0?1:-1,'Réussite mesurée',`${pc(p.w,0)} % sur ${p.N}`,`Résultat moyen ${sg(p.r)} par trade, frais déduits.`]:[0,'Réussite mesurée',no,'']);
+L.push(p?[p.mv>FEE*4?1:p.mv<FEE*2.5?-1:0,'Mouvement contre frais',`${pc(p.mv)} %`,`Mouvement habituel sur 7 bougies, pour ${pc(FEE,1)} % de frais aller-retour.`]:[0,'Mouvement contre frais',no,'']);
 return`<div class="ck">${L.map(x=>`<div><i class="${x[0]>0?'g':x[0]<0?'b':''}"></i><span><b>${x[1]}</b><small>${x[3]}</small></span><em>${x[2]}</em></div>`).join('')}</div>`}
 let mtT={};async function multi(i){const b=$('mtf'),id=i+Math.floor(Date.now()/3e4);if(mtT.id===id)return;mtT={id};if(mtT.i!==i)b.dataset.i!==i&&(b.innerHTML=DUR.map(d=>`<div><small>${d[1]}</small><b>…</b></div>`).join(''));b.dataset.i=i;
 for(let q=0;q<DUR.length;q++){const tf=DUR[q][0];await need(i,tf);if(S.page!=='c'||i!==pair())return;const k=K[i+tf];if(!k)continue;let v=null;if(k.length>=221){const d=prep(k.slice(1).reverse());v=Math.round(score(votes(d,d.c.length-1)))}const x=b.children[q],up=v>=50,p=up?v:100-v;x.className=v==null?'':p<60?'':up?'g':'b';x.lastChild.textContent=v==null?'–':p<60?'=':(up?'↑ ':'↓ ')+p}}
@@ -530,10 +530,11 @@ const top2=(t,s,back)=>{const h=el('div','hd','',$('s'));if(back){const x=el('bu
 function drawSignal(){stop();const id=run,box=$('s');box.textContent='';top2('Signal','Choisissez une crypto et une durée');const i=pair(),a=el('div','card as','',box),b=el('button','at','',a);
 b.innerHTML=logo(S.coin)+`<span><b>${S.coin}</b><small class="mut">${META[S.coin]||S.coin} · ${S.q}</small></span><em>Changer</em>`;b.onclick=()=>{M.t='all';M.pick=1;location.hash='m';toast('Touchez une crypto pour la choisir')};
 const v=el('div','v','',a),p=el('b','','…',v),ch=el('span','','',v),sv=newSpark(a),f=el('div','f mut','',a),f1=el('span','','',f),f2=el('span','','',f);
-const load=async()=>{const k=await need(i);if(id!==run||!k)return;const c=k.slice(0,60).map(y=>+y[4]).reverse(),x=100*(c.at(-1)/c[0]-1);p.textContent=fmt(c.at(-1));ch.textContent=sg(x);ch.className=x<0?'sell':'buy';spark(sv,c,300,130);f1.textContent='Bas '+fmt(Math.min(...k.slice(0,60).map(y=>+y[3])));f2.textContent='Haut '+fmt(Math.max(...k.slice(0,60).map(y=>+y[2])))};load();timer=setInterval(load,500);
+const load=async()=>{const k=await need(i);if(id!==run||!k)return;const c=k.slice(0,60).map(y=>+y[4]).reverse(),x=100*(c.at(-1)/c[0]-1);p.textContent=fmt(c.at(-1));ch.textContent=`${sg(x)} sur ${nb(60*dur(S.tf)[3])}`;ch.className=x<0?'sell':'buy';spark(sv,c,300,130);f1.textContent='Bas '+fmt(Math.min(...k.slice(0,60).map(y=>+y[3])));f2.textContent='Haut '+fmt(Math.max(...k.slice(0,60).map(y=>+y[2])))};load();timer=setInterval(load,500);setTimeout(()=>{if(id===run)proof(i,S.tf)},300);
 const q=el('div','chips qk','',box);favs.forEach(c=>{const x=el('button',c===S.coin?'on':'','',q);x.innerHTML=logo(c)+c;x.onclick=()=>{S.coin=c;S.q='USDT';syncWs();const z=q.scrollLeft;drawSignal();box.querySelector('.qk').scrollLeft=z}});
 const l=el('div','lb','',box);el('span','','Durée des bougies',l);el('b','',dur(S.tf)[2],l);seg(el('div','seg','',box),DUR.map(d=>[d[0],d[1]]),S.tf,x=>{setTf(x);drawSignal()});
 const g=el('button','pill','Obtenir le signal',box);g.style.marginTop='20px';g.onclick=()=>signal();el('p','mut','Le résultat est noté dans votre journal de signaux (onglet Robot), qui vérifiera s’il avait raison.',box).style.cssText='text-align:center;margin-top:12px'}
+const nb=s=>s>=172800?Math.round(s/86400)+' jours':s>=7200?Math.round(s/3600)+' h':Math.round(s/60)+' min';
 async function signal(){stop();const id=run,i=pair(),tf=S.tf,box=$('s');box.textContent='';scrollTo(0,0);top2(S.coin+' / '+S.q,'Analyse, bougies de '+dur(tf)[2],drawSignal);context(S.coin,i);
 const a=el('div','card','',box),o=el('div','or','',a),n=el('div','','0 %',o);const sv=newSpark(a);sv.style.cssText='width:100%;height:90px';const list=el('div','card','',box);list.textContent='';
 const k=await need(i);if(id!==run)return;let m=k&&sigOf(i);if(!m||m.short){a.innerHTML=`<p>${m?.short?'Historique trop court : choisissez une durée plus petite.':'Données indisponibles. Vérifiez la connexion et réessayez.'}</p>`;list.remove();return}
@@ -697,7 +698,7 @@ setInterval(()=>{if(document.hidden||S.page!=='b'||BV.tab!=='x'||TV.m!=='f')retu
 
 // ---------- reglages et navigation ----------
 function state(){const c=$('cst');c.textContent=!raw('oxu')?'Non relié':PF.err?'Erreur':PF.data?'Relié':'…';c.className=PF.err?'sell':PF.data?'buy':'';$('net').textContent=pub.alive()?'En direct':navigator.onLine===false?'Hors ligne':'Connexion…'}
-const VER=9,VDATE='30 décembre 2026';let vNew=0;
+const VER=10,VDATE='30 décembre 2026';let vNew=0;
 async function vCheck(){try{const t=await(await fetch('./?v='+Date.now(),{cache:'no-store'})).text(),n=+(/const VER=(\d+)/.exec(t)||[])[1]||0;if(n>VER&&n!==vNew){vNew=n;toast('Nouvelle version disponible dans Réglages')}else if(!vNew&&n)vNew=n}catch(e){}vText()}
 function vText(){$('ver').textContent='version '+VER;$('vtx').textContent=vNew>VER?`La version ${vNew} est disponible.`:vNew?`Vous avez la dernière version, du ${VDATE}.`:`Version du ${VDATE}. Vérification impossible sans connexion.`;$('maj').className='pill'+(vNew>VER?'':' g')}
 $('maj').onclick=async()=>{$('maj').textContent='Mise à jour…';try{for(const k of await caches.keys())await caches.delete(k);await Promise.all(['./','./index.html'].map(u=>fetch(u,{cache:'reload'})))}catch(e){}location.reload()};
