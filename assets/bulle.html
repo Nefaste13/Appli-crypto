@@ -7,13 +7,13 @@ button{font:inherit;color:inherit;border:0;background:none}
 .v{color:#25e09a}.r{color:#ff5c81}.m{color:#8d9bae}
 header{display:flex;align-items:flex-end;gap:8px;padding:0 4px 12px}header>div{flex:1;min-width:0}header small{display:block;font-size:12.5px;color:#8d9bae}header b{font-size:30px;line-height:1.1;font-weight:800}
 .h{height:40px;padding:0 14px;border-radius:20px;background:#1a2636;font-weight:700;font-size:13.5px}
-.c{padding:14px;border-radius:20px;background:#0e1724;margin-bottom:10px}
+.x{width:40px;padding:0}.c{padding:14px;border-radius:20px;background:#0e1724;margin-bottom:10px}
 .t{display:flex;align-items:center;gap:10px}.t i{position:relative;overflow:hidden;width:36px;height:36px;border-radius:50%;background:#1f2d42;display:grid;place-items:center;font-style:normal;font-weight:800}.t img{position:absolute;inset:0;width:100%;height:100%}
 .t>span{flex:1;min-width:0}.t strong{font-size:16px;font-weight:800}.t small,.g small{display:block;font-size:12.5px;color:#8d9bae}.g{text-align:right}.g b{font-size:20px;font-weight:800}
 .p{display:flex;justify-content:space-between;gap:8px;margin:12px 0;font-size:12.5px;color:#8d9bae}.p b{display:block;color:#fff;font-size:13.5px}.p span:nth-child(2){text-align:center}.p span:nth-child(3){text-align:right}
 .k{position:relative;overflow:hidden;width:100%;height:50px;border-radius:25px;background:#4a1526;color:#ffd4de;font-weight:700;touch-action:pan-y}.k u{position:absolute;inset:0;background:#d42a59;transform:scaleX(0);transform-origin:0 50%;transition:transform .15s}.k.on u{transform:scaleX(1);transition:transform .5s linear}.k span{position:relative}.k:disabled{opacity:.65}
 .a{padding:12px 14px;border-radius:16px;background:#3b1422;color:#ffc2d0;font-size:13px;margin-bottom:10px}.p b.r{color:#ff5c81}.a.ok{background:#0d3327;color:#9ff0cf}.n{padding:22px 8px 18px;text-align:center}.n b{display:block;font-size:17px;margin-bottom:4px}
-</style></head><body><header><div><small id="s">Connexion…</small><b id="t">–</b></div><button class="h" id="o">Boussole</button></header><div id="a"></div><div id="l"></div>
+</style></head><body><header><div><small id="s">Connexion…</small><b id="t">–</b></div><button class="h" id="o">Boussole</button><button class="h x" id="x" aria-label="Refermer">✕</button></header><div id="a"></div><div id="l"></div>
 <script>
 const $=i=>document.getElementById(i),P=window.Pont||{badge(){},hauteur(){},fermer(){},vibre(){},ouvrir(){}};
 const F=(v,o)=>new Intl.NumberFormat('fr-FR',o).format(v),px=v=>v?F(v,v>=1000?{maximumFractionDigits:2}:{maximumSignificantDigits:5}):'aucun',esc=s=>String(s).replace(/[^\w .:×-]/g,'');
@@ -37,7 +37,7 @@ function dess(){const k=[L.map(x=>[x.id,x.sl,x.tp,x.lev,x.suiveur?1:0]).join(),o
 if(on&&L.length>1){const b=document.createElement('button');b.className='k';b.innerHTML='<u></u><span></span>';b.children[1].textContent=env?'Envoi à OKX…':`Maintenir pour fermer les ${L.length} trades`;b.disabled=!!env;tenir(b,()=>ferme([...L]));l.append(b)}
 if(!L.length){const n=document.createElement('div');n.className='n';n.innerHTML=!U?'<b>Reliez la bulle</b><span class="m">Ouvrez l’appli Bulle Boussole pour la relier.</span>':err?'<b>Lecture impossible</b><span class="m">Je réessaie tout seul. Vos stops restent chez OKX.</span>':at?'<b>Aucun trade ouvert</b><span class="m">Votre prochain trade apparaîtra ici.</span>':'<span class="m">Lecture de vos trades…</span>';l.append(n)}else if(!on){const n=document.createElement('p');n.className='m';n.textContent='La fermeture est coupée sur votre serveur.';l.append(n)}}
 chif();P.hauteur(Math.ceil(document.body.getBoundingClientRect().height))}
-$('o').onclick=()=>P.ouvrir();
+$('o').onclick=()=>P.ouvrir();$('x').onclick=()=>P.fermer();
 const bul={lier(u,t){U=u;K=t;L=[];T={};at=0;sig='';gen++;dess();rate();lit()},vu(v){vu=v;if(v){if(Date.now()-at>1500)lit();dess()}},ecran(v){ec=v;sync();if(v){at=0;lit()}},tic(){if(!ec||!U)return;const n=Date.now();if(w&&w.readyState===1&&n-wl>9e3&&n-(w.pg||0)>9e3){w.pg=n;w.send('ping')}if(w&&n-wl>25e3){const o=w;w=null;wi++;o.onclose=null;o.close()}if(!w&&L.length)sync();if(!env&&n-at>(vu?3e3:L.length?2e4:6e4))lit();rate();if(!w||n-wl>3e3)chif()}};
 dess();
 </script></body></html>
