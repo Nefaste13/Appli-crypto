@@ -1,0 +1,29 @@
+name: Bulle Android
+on:
+  push:
+    branches: [bulle]
+permissions:
+  contents: read
+jobs:
+  bulle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: bulle, path: "out/bulle-non-signee.apk\nout/apksigner.jar" }
+      - name: Essai sur telephone virtuel
+        continue-on-error: true
+        run: |
+          sudo chmod 666 /dev/kvm || true
+          PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+          I="system-images;android-35;google_apis;x86_64"
+          (yes || true) | sdkmanager --install emulator platform-tools "$I" > /dev/null
+          echo no | avdmanager create avd -n t -k "$I" -d pixel_6
+          emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > /dev/null 2>&1 &
+          timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 15
+          bash essai.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: vues, path: out/vues }
