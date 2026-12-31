@@ -13,15 +13,19 @@ jobs:
       - run: bash build.sh
       - name: Essai sur telephone virtuel
         continue-on-error: true
+        shell: bash {0}
         run: |
-          sudo chmod 666 /dev/kvm || true
-          PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+          mkdir -p out/vues; exec > out/vues/essai.log 2>&1; set -x
+          sudo chmod 666 /dev/kvm; ls -l /dev/kvm; df -h / | tail -1
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+          which sdkmanager emulator adb || ls $ANDROID_HOME $ANDROID_HOME/cmdline-tools
           I="system-images;android-35;google_apis;x86_64"
-          (yes || true) | sdkmanager --install emulator platform-tools "$I" > /dev/null
+          set +o pipefail; yes | sdkmanager --install emulator platform-tools "$I" | tail -3
+          export ANDROID_AVD_HOME=$PWD/out/avd; mkdir -p $ANDROID_AVD_HOME
           echo no | avdmanager create avd -n t -k "$I" -d pixel_6
-          emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > /dev/null 2>&1 &
-          timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 15
-          timeout 300 bash essai.sh
+          emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -no-metrics > out/vues/emu.log 2>&1 &
+          timeout 60 adb wait-for-device; for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; echo demarre $i; sleep 12
+          timeout 240 bash essai.sh
       - name: Ranger le resultat dans la branche bulle-sortie
         if: always()
         run: |
