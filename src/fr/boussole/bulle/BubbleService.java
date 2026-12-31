@@ -5,7 +5,7 @@ import java.io.*;import org.json.JSONObject;
 public class BubbleService extends Service {
   static BubbleService moi; static final String SITE = "https://nefaste13.github.io/Appli-crypto/";
   WindowManager wm; float d; FrameLayout bulle; TextView badge; LinearLayout panneau; WebView web; TextView croix; WindowManager.LayoutParams B, N, X; boolean deplace, ouvert, ecran = true, pret, croixVue; Handler h = new Handler(Looper.getMainLooper()); BroadcastReceiver rec;
-  final Runnable tic = new Runnable() { public void run() { if (ecran && pret) js("bul.tic()"); if (ecran) h.postDelayed(this, ouvert ? 1000 : 3000); } };
+  final Runnable tic = new Runnable() { public void run() { if (ecran && pret) js("bul.tic()"); if (ecran) h.postDelayed(this, 1000); } };
   public IBinder onBind(Intent i) { return null; }
   int dp(float v) { return Math.round(v * d); }
   SharedPreferences P() { return getSharedPreferences("bulle", 0); }
@@ -55,12 +55,12 @@ public class BubbleService extends Service {
     web.setWebViewClient(new WebViewClient() {
       public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
       public void onPageFinished(WebView v, String u) { pret = true; lier(); }
-      public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail x) { pret = false; if (ouvert) basculer(); panneau = null; web = null; h.post(() -> creerWeb()); return true; }
+      public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail x) { pret = false; ouvert = false; if (panneau != null && panneau.isAttachedToWindow()) wm.removeViewImmediate(panneau); panneau = null; web = null; h.post(() -> creerWeb()); return true; }
     });
     // meme origine que Boussole : le serveur n'accepte que ce site
     web.loadDataWithBaseURL(SITE, lire(), "text/html", "utf-8", null);
     LinearLayout p = new LinearLayout(this); p.setOrientation(LinearLayout.VERTICAL); p.setBackground(rond(0xFF070C14, 26)); p.setClipToOutline(true); p.setElevation(dp(10));
-    FrameLayout tire = new FrameLayout(this); View t = new View(this); t.setBackground(rond(0xFF41506A, 3)); tire.addView(t, new FrameLayout.LayoutParams(dp(44), dp(5), Gravity.CENTER)); p.addView(tire, new LinearLayout.LayoutParams(-1, dp(26))); p.addView(web, new LinearLayout.LayoutParams(-1, 0, 1)); panneau = p;
+    FrameLayout tire = new FrameLayout(this); View t = new View(this); t.setBackground(rond(0xFF41506A, 3)); tire.addView(t, new FrameLayout.LayoutParams(dp(44), dp(5), Gravity.CENTER)); p.addView(tire, new LinearLayout.LayoutParams(-1, dp(26))); p.addView(web, new LinearLayout.LayoutParams(-1, 0, 1)); panneau = p; ranger();
     tire.setOnTouchListener(new View.OnTouchListener() { float x0, y0; int bx, by; public boolean onTouch(View v, MotionEvent e) { if (e.getActionMasked() == 0) { x0 = e.getRawX(); y0 = e.getRawY(); bx = N.x; by = N.y; } else if (e.getActionMasked() == 2 || e.getActionMasked() == 1) { deplace = true; Point t = taille(); N.x = borne(bx + Math.round(e.getRawX() - x0), 0, t.x - N.width); N.y = borne(by + Math.round(e.getRawY() - y0), dp(24), t.y - N.height); wm.updateViewLayout(panneau, N); } return true; } });
   }
   String lire() { try (InputStream i = getAssets().open("bulle.html")) { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[8192]; int n; while ((n = i.read(b)) > 0) o.write(b, 0, n); return o.toString("UTF-8"); } catch (IOException e) { return ""; } }
@@ -68,10 +68,12 @@ public class BubbleService extends Service {
   void lier() { if (pret) js("bul.lier(" + JSONObject.quote(P().getString("u", "")) + "," + JSONObject.quote(P().getString("t", "")) + ")"); }
   int haut = 260;
   void placer() { Point t = taille(); N.width = Math.min(dp(356), t.x - dp(16)); N.height = borne(dp(haut + 26), dp(150), Math.round(t.y * .72f)); int hb = dp(76); N.x = borne(B.x + dp(34) - N.width / 2, dp(8), t.x - N.width - dp(8)); N.y = B.y + hb + dp(6) + N.height <= t.y - dp(24) ? B.y + hb + dp(6) : Math.max(dp(30), B.y - N.height - dp(6)); }
+  // refermee, la page garde une fenetre invisible d'un point : sinon Android ralentit ses prix
+  void ranger() { if (panneau == null) return; if (N == null) N = lp(1, 1); N.width = N.height = 1; N.x = N.y = 0; N.alpha = 0; N.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE; panneau.animate().cancel(); if (panneau.isAttachedToWindow()) wm.updateViewLayout(panneau, N); else wm.addView(panneau, N); }
   void basculer() {
     if (panneau == null) return; vib(10);
-    if (ouvert) { ouvert = false; wm.removeViewImmediate(panneau); js("bul.vu(false)"); return; }
-    if (N == null) N = lp(0, 0); deplace = false; placer(); panneau.setAlpha(0); panneau.setScaleX(.92f); panneau.setScaleY(.92f); wm.addView(panneau, N); panneau.animate().alpha(1).scaleX(1).scaleY(1).setDuration(170); ouvert = true; js("bul.vu(true)"); h.removeCallbacks(tic); h.post(tic);
+    if (ouvert) { ouvert = false; js("bul.vu(false)"); ranger(); return; }
+    if (N == null) N = lp(0, 0); deplace = false; placer(); panneau.setAlpha(0); panneau.setScaleX(.92f); panneau.setScaleY(.92f); N.alpha = 1; N.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE; if (panneau.isAttachedToWindow()) wm.updateViewLayout(panneau, N); else wm.addView(panneau, N); panneau.animate().alpha(1).scaleX(1).scaleY(1).setDuration(170); ouvert = true; js("bul.vu(true)"); h.removeCallbacks(tic); h.post(tic);
   }
   public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); if (bulle == null) return; poserBulle(); wm.updateViewLayout(bulle, B); if (ouvert) { placer(); wm.updateViewLayout(panneau, N); } }
   class Pont {
