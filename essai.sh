@@ -16,7 +16,7 @@ adb shell appops set $A SYSTEM_ALERT_WINDOW allow; adb shell pm grant $A android
 adb shell am start -n $A/.MainActivity; sleep 2; v 3
 adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml out/vues/u2.xml
 B=$(python3 -c "import re;s=open('out/vues/u2.xml').read();m=re.search(r'text=\"Afficher la bulle\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]',s);a=list(map(int,m.groups()));print((a[0]+a[2])//2,(a[1]+a[3])//2)")
-adb shell input tap $B; sleep 6; adb shell input keyevent HOME; sleep 2; v 4
+adb shell input tap $B; sleep 8; adb shell input keyevent HOME; sleep 5; v 4
 S=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); W=${S%x*}; H=${S#*x}; D=$(adb shell wm density | grep -o '[0-9]*' | tail -1)
 P=$((34*D/160)); X=$((W-P)); Y=$((3*(H-76*D/160)/10+P)); adb shell input swipe $X $Y $((W/4)) $((H/6)) 700; sleep 2; v 5
 adb shell input tap $((W/4)) $((H/6)); sleep 4; v 6

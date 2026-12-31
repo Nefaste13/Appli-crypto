@@ -24,8 +24,8 @@ jobs:
           export ANDROID_AVD_HOME=$PWD/out/avd; mkdir -p $ANDROID_AVD_HOME
           echo no | avdmanager create avd -n t -k "$I" -d pixel_6
           emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -no-metrics > out/vues/emu.log 2>&1 &
-          timeout 60 adb wait-for-device; for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; echo demarre $i; sleep 12
-          timeout 240 bash essai.sh
+          timeout 60 adb wait-for-device; for i in $(seq 1 100); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done; echo demarre $i; sleep 45
+          timeout 300 bash essai.sh
       - name: Ranger le resultat dans la branche bulle-sortie
         if: always()
         run: |

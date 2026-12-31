@@ -4,7 +4,7 @@ import java.io.*;import org.json.JSONObject;
 /** Bulle deplacable et panneau des trades, par-dessus les autres applis. */
 public class BubbleService extends Service {
   static BubbleService moi; static final String SITE = "https://nefaste13.github.io/Appli-crypto/";
-  WindowManager wm; float d; FrameLayout bulle; TextView badge; LinearLayout panneau; WebView web; TextView croix; WindowManager.LayoutParams B, N, X; boolean ouvert, ecran = true, pret, croixVue; Handler h = new Handler(Looper.getMainLooper()); BroadcastReceiver rec;
+  WindowManager wm; float d; FrameLayout bulle; TextView badge; LinearLayout panneau; WebView web; TextView croix; WindowManager.LayoutParams B, N, X; boolean deplace, ouvert, ecran = true, pret, croixVue; Handler h = new Handler(Looper.getMainLooper()); BroadcastReceiver rec;
   final Runnable tic = new Runnable() { public void run() { if (ecran && pret) js("bul.tic()"); if (ecran) h.postDelayed(this, ouvert ? 1000 : 3000); } };
   public IBinder onBind(Intent i) { return null; }
   int dp(float v) { return Math.round(v * d); }
@@ -36,11 +36,12 @@ public class BubbleService extends Service {
     bulle.setContentDescription("Bulle Boussole, touchez pour voir vos trades"); B = lp(dp(68), dp(76)); poserBulle();
     final int sl = ViewConfiguration.get(this).getScaledTouchSlop();
     bulle.setOnTouchListener(new View.OnTouchListener() { float x0, y0; int bx, by; boolean g, sur;
+      void suivre(View v, MotionEvent e) { float dx = e.getRawX() - x0, dy = e.getRawY() - y0; if (!g && Math.hypot(dx, dy) < sl) return; if (!g) { g = true; vib(12); croix(true); } Point t = taille(); B.x = borne(bx + Math.round(dx), 0, t.x - v.getWidth()); B.y = borne(by + Math.round(dy), 0, t.y - v.getHeight()); wm.updateViewLayout(bulle, B);
+          boolean s = Math.hypot(B.x + v.getWidth() / 2f - (X.x + X.width / 2f), B.y + v.getHeight() / 2f - (X.y + X.height / 2f)) < dp(52); if (s != sur) { sur = s; if (s) vib(25); croix.animate().scaleX(s ? 1.25f : 1).scaleY(s ? 1.25f : 1).setDuration(120); } }
       public boolean onTouch(View v, MotionEvent e) { switch (e.getActionMasked()) {
         case MotionEvent.ACTION_DOWN: x0 = e.getRawX(); y0 = e.getRawY(); bx = B.x; by = B.y; g = sur = false; v.animate().scaleX(.9f).scaleY(.9f).setDuration(90); return true;
-        case MotionEvent.ACTION_MOVE: { float dx = e.getRawX() - x0, dy = e.getRawY() - y0; if (!g && Math.hypot(dx, dy) < sl) return true; if (!g) { g = true; vib(12); croix(true); } Point t = taille(); B.x = borne(bx + Math.round(dx), 0, t.x - v.getWidth()); B.y = borne(by + Math.round(dy), 0, t.y - v.getHeight()); wm.updateViewLayout(bulle, B);
-          boolean s = Math.hypot(B.x + v.getWidth() / 2f - (X.x + X.width / 2f), B.y + v.getHeight() / 2f - (X.y + X.height / 2f)) < dp(52); if (s != sur) { sur = s; if (s) vib(25); croix.animate().scaleX(s ? 1.25f : 1).scaleY(s ? 1.25f : 1).setDuration(120); } return true; }
-        case MotionEvent.ACTION_CANCEL: case MotionEvent.ACTION_UP: v.animate().scaleX(1).scaleY(1).setDuration(220).setInterpolator(new OvershootInterpolator()); if (g) { croix(false); if (sur && e.getActionMasked() == MotionEvent.ACTION_UP) { stopSelf(); return true; } Point t = taille(); P().edit().putFloat("x", B.x / (float) Math.max(1, t.x - v.getWidth())).putFloat("y", B.y / (float) Math.max(1, t.y - v.getHeight())).apply(); } else if (e.getActionMasked() == MotionEvent.ACTION_UP) { v.performClick(); basculer(); } return true; }
+        case MotionEvent.ACTION_MOVE: suivre(v, e); return true;
+        case MotionEvent.ACTION_CANCEL: case MotionEvent.ACTION_UP: if (e.getActionMasked() == MotionEvent.ACTION_UP) suivre(v, e); v.animate().scaleX(1).scaleY(1).setDuration(220).setInterpolator(new OvershootInterpolator()); if (g) { croix(false); if (sur && e.getActionMasked() == MotionEvent.ACTION_UP) { stopSelf(); return true; } Point t = taille(); P().edit().putFloat("x", B.x / (float) Math.max(1, t.x - v.getWidth())).putFloat("y", B.y / (float) Math.max(1, t.y - v.getHeight())).apply(); } else if (e.getActionMasked() == MotionEvent.ACTION_UP) { v.performClick(); basculer(); } return true; }
         return false; } });
     wm.addView(bulle, B);
   }
@@ -60,7 +61,7 @@ public class BubbleService extends Service {
     web.loadDataWithBaseURL(SITE, lire(), "text/html", "utf-8", null);
     LinearLayout p = new LinearLayout(this); p.setOrientation(LinearLayout.VERTICAL); p.setBackground(rond(0xFF070C14, 26)); p.setClipToOutline(true); p.setElevation(dp(10));
     FrameLayout tire = new FrameLayout(this); View t = new View(this); t.setBackground(rond(0xFF41506A, 3)); tire.addView(t, new FrameLayout.LayoutParams(dp(44), dp(5), Gravity.CENTER)); p.addView(tire, new LinearLayout.LayoutParams(-1, dp(26))); p.addView(web, new LinearLayout.LayoutParams(-1, 0, 1)); panneau = p;
-    tire.setOnTouchListener(new View.OnTouchListener() { float x0, y0; int bx, by; public boolean onTouch(View v, MotionEvent e) { if (e.getActionMasked() == 0) { x0 = e.getRawX(); y0 = e.getRawY(); bx = N.x; by = N.y; } else if (e.getActionMasked() == 2) { Point t = taille(); N.x = borne(bx + Math.round(e.getRawX() - x0), 0, t.x - N.width); N.y = borne(by + Math.round(e.getRawY() - y0), dp(24), t.y - N.height); wm.updateViewLayout(panneau, N); } return true; } });
+    tire.setOnTouchListener(new View.OnTouchListener() { float x0, y0; int bx, by; public boolean onTouch(View v, MotionEvent e) { if (e.getActionMasked() == 0) { x0 = e.getRawX(); y0 = e.getRawY(); bx = N.x; by = N.y; } else if (e.getActionMasked() == 2 || e.getActionMasked() == 1) { deplace = true; Point t = taille(); N.x = borne(bx + Math.round(e.getRawX() - x0), 0, t.x - N.width); N.y = borne(by + Math.round(e.getRawY() - y0), dp(24), t.y - N.height); wm.updateViewLayout(panneau, N); } return true; } });
   }
   String lire() { try (InputStream i = getAssets().open("bulle.html")) { ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[8192]; int n; while ((n = i.read(b)) > 0) o.write(b, 0, n); return o.toString("UTF-8"); } catch (IOException e) { return ""; } }
   void js(String s) { if (web != null) web.evaluateJavascript(s, null); }
@@ -70,12 +71,12 @@ public class BubbleService extends Service {
   void basculer() {
     if (panneau == null) return; vib(10);
     if (ouvert) { ouvert = false; wm.removeViewImmediate(panneau); js("bul.vu(false)"); return; }
-    if (N == null) N = lp(0, 0); placer(); panneau.setAlpha(0); panneau.setScaleX(.92f); panneau.setScaleY(.92f); wm.addView(panneau, N); panneau.animate().alpha(1).scaleX(1).scaleY(1).setDuration(170); ouvert = true; js("bul.vu(true)"); h.removeCallbacks(tic); h.post(tic);
+    if (N == null) N = lp(0, 0); deplace = false; placer(); panneau.setAlpha(0); panneau.setScaleX(.92f); panneau.setScaleY(.92f); wm.addView(panneau, N); panneau.animate().alpha(1).scaleX(1).scaleY(1).setDuration(170); ouvert = true; js("bul.vu(true)"); h.removeCallbacks(tic); h.post(tic);
   }
   public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); if (bulle == null) return; poserBulle(); wm.updateViewLayout(bulle, B); if (ouvert) { placer(); wm.updateViewLayout(panneau, N); } }
   class Pont {
     @JavascriptInterface public void badge(final String s, final int g) { h.post(() -> { if (badge == null) return; badge.setVisibility(s.isEmpty() ? View.GONE : View.VISIBLE); badge.setText(s); badge.setTextColor(g > 0 ? 0xFF00291A : g < 0 ? 0xFF2A0410 : 0xFFFFFFFF); badge.setBackground(rond(g > 0 ? 0xFF25E09A : g < 0 ? 0xFFFF5C81 : 0xFF1A2636, 12)); }); }
-    @JavascriptInterface public void hauteur(final int v) { h.post(() -> { if (v == haut) return; haut = v; if (ouvert) { int x = N.x, y = N.y; placer(); Point t = taille(); N.x = x; N.y = borne(y, dp(24), t.y - N.height); wm.updateViewLayout(panneau, N); } }); }
+    @JavascriptInterface public void hauteur(final int v) { h.post(() -> { if (v == haut) return; haut = v; if (ouvert) { int x = N.x, y = N.y; placer(); if (deplace) { Point t = taille(); N.x = x; N.y = borne(y, dp(24), t.y - N.height); } wm.updateViewLayout(panneau, N); } }); }
     @JavascriptInterface public void fermer() { h.post(() -> { if (ouvert) basculer(); }); }
     @JavascriptInterface public void vibre(int ms) { h.post(() -> vib(Math.min(200, ms))); }
     @JavascriptInterface public void ouvrir() { h.post(() -> { if (ouvert) basculer(); startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(SITE + "#t")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }); }
