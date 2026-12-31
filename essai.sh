@@ -25,6 +25,8 @@ adb shell am start -a android.intent.action.DIAL; sleep 4; v 7
 BY=$((H/6+P)); PY=$((BY+ (6+26+4+58+14+36+12+36+12+25)*D/160 ))
 adb shell input tap $((W/2)) $PY; sleep 1; v 8
 adb shell input swipe $((W/2)) $PY $((W/2)) $PY 900; sleep 2; v 9
+# un seul des deux trades BTC : son bouton est 76 dp plus bas
+sleep 6; LY=$((PY+76*D/160)); v 17; adb shell input swipe $((W/2)) $LY $((W/2)) $LY 900; sleep 2; v 18
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 4; v 10; adb shell settings put system user_rotation 0; sleep 3; v 14
 adb shell input tap $(( (8+356-14-20)*D/160 )) $((BY+(6+26+4+22)*D/160)); sleep 2; v 15; adb shell input tap $((W/4)) $((H/6)); sleep 2; v 16
 adb shell input tap $((W/4)) $((H/6)); sleep 2; v 11
