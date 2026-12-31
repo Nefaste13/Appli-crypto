@@ -3,16 +3,14 @@ on:
   push:
     branches: [bulle]
 permissions:
-  contents: read
+  contents: write
 jobs:
   bulle:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: bash build.sh
-      - uses: actions/upload-artifact@v4
-        with: { name: bulle, path: "out/bulle-non-signee.apk\nout/apksigner.jar" }
       - name: Essai sur telephone virtuel
         continue-on-error: true
         run: |
@@ -23,7 +21,10 @@ jobs:
           echo no | avdmanager create avd -n t -k "$I" -d pixel_6
           emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot > /dev/null 2>&1 &
           timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 15
-          bash essai.sh
-      - uses: actions/upload-artifact@v4
+          timeout 300 bash essai.sh
+      - name: Ranger le resultat dans la branche bulle-sortie
         if: always()
-        with: { name: vues, path: out/vues }
+        run: |
+          mkdir s; cp out/bulle-non-signee.apk out/apksigner.jar s/; cp -r out/vues s/ || true; cd s
+          git init -q -b bulle-sortie; git config user.name bulle; git config user.email noreply@github.com; git add -A; git commit -qm "Sortie ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" bulle-sortie
