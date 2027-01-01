@@ -1,0 +1,25 @@
+name: Calcul du bot
+# Trois essais par heure : les suivants ne font rien si le premier a reussi
+on:
+  schedule:
+    - cron: '4,24,44 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bot
+jobs:
+  avis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: robot
+      - run: curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/robot/avis.json?$RANDOM" -o ancien.json || true
+      - run: node robot/calcul.mjs
+      - name: Ranger l'avis dans la branche robot
+        run: |
+          [ -f sortie/avis.json ] || exit 0
+          cd sortie; git init -q -b robot; git config user.name bot; git config user.email noreply@github.com; git add -A; git commit -qm "Avis $(date -u +%FT%H:%M)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" robot
