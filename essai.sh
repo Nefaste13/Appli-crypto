@@ -18,17 +18,24 @@ adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml out/
 B=$(python3 -c "import re;s=open('out/vues/u2.xml').read();m=re.search(r'text=\"Afficher la bulle\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]',s);a=list(map(int,m.groups()));print((a[0]+a[2])//2,(a[1]+a[3])//2)")
 adb shell input tap $B; sleep 8; adb shell input keyevent HOME; sleep 5; v 4
 S=$(adb shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1); W=${S%x*}; H=${S#*x}; D=$(adb shell wm density | grep -o '[0-9]*' | tail -1)
-P=$((34*D/160)); X=$((W-P)); Y=$((3*(H-76*D/160)/10+P)); adb shell input swipe $X $Y $((W/4)) $((H/6)) 700; sleep 2; v 5
+ETH=192; N2=443; FX=319
+dpx(){ echo $(($1*D/160)); }
+# la bulle est collee a droite : son logo est a 31 points du bord. On la pose en haut a gauche
+adb shell input swipe $((W-$(dpx 31))) $((3*(H-$(dpx 84))/10+$(dpx 30))) $((W/4)) $((H/6)) 700; sleep 2; v 5
 adb shell input tap $((W/4)) $((H/6)); sleep 4; v 6
 adb shell am start -a android.intent.action.DIAL; sleep 4; v 7
-# bouton du premier trade : sous la bulle, a environ 217 dp du haut du panneau
-BY=$((H/6+P)); PY=$((BY+ (6+26+4+58+14+36+12+36+12+25)*D/160 ))
-adb shell input tap $((W/2)) $PY; sleep 1; v 8
-adb shell input swipe $((W/2)) $PY $((W/2)) $PY 900; sleep 2; v 9
-# un seul des deux trades BTC : son bouton est 76 dp plus bas
-sleep 6; LY=$((PY+76*D/160)); v 17; adb shell input swipe $((W/2)) $LY $((W/2)) $LY 900; sleep 2; v 18
+OX=$(dpx 8); OY=$((H/6+$(dpx 86)))
+touche(){ adb shell input tap $((OX+$(dpx $1))) $((OY+$(dpx $2))); }
+tenir(){ adb shell input swipe $((OX+$(dpx $1))) $((OY+$(dpx $2))) $((OX+$(dpx $1))) $((OY+$(dpx $2))) 700; }
+# trop court : rien ne part ; puis ZEC, puis ETH du bot, puis un seul des deux trades BTC
+touche 234 159; sleep 1; v 8; sleep 3
+tenir 234 159; sleep 1; v 9; sleep 7
+tenir 234 $ETH; sleep 9
+touche 66 106; sleep 2; v 17; tenir 134 $N2; sleep 2; v 18; sleep 6; touche 66 106; sleep 1
+touche 123 25; sleep 1; v 19; sleep 3; touche 123 25; sleep 4
+touche 162 25; sleep 2; v 20
 adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 4; v 10; adb shell settings put system user_rotation 0; sleep 3; v 14
-adb shell input tap $(( (8+356-14-20)*D/160 )) $((BY+(6+26+4+22)*D/160)); sleep 2; v 15; adb shell input tap $((W/4)) $((H/6)); sleep 2; v 16
-adb shell input tap $((W/4)) $((H/6)); sleep 2; v 11
-adb shell input swipe $((W/4)) $((H/6)) $((W/2)) $((H-96*D/160)) 1500 & sleep 1; v 12; wait; sleep 2; v 13
-adb shell dumpsys activity services $A | grep -c BubbleService > out/vues/service.txt; adb logcat -d | grep -E "AndroidRuntime|FATAL|ESSAI|$A" | tail -80 > out/vues/journal.txt; true
+touche $FX 35; sleep 2; v 15; adb shell input tap $((W/4)) $((H/6)); sleep 2; v 16; touche $FX 35; sleep 1
+sleep 20; v 11
+adb shell input swipe $((W/4)) $((H/6)) $((W/2)) $((H-$(dpx 96))) 1500 & sleep 1; v 12; wait; sleep 2; v 13
+adb shell dumpsys activity services $A | grep -c BubbleService > out/vues/service.txt; adb logcat -d | grep -E "AndroidRuntime|FATAL|ESSAI|$A" | tail -120 > out/vues/journal.txt; true
