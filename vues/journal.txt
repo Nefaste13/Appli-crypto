@@ -1,0 +1,120 @@
+01-01 13:24:20.931   564  2013 D CoreBackPreview: Window{27ef28 u0 fr.boussole.bulle/fr.boussole.bulle.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@299d37d, mPriority=0, mIsAnimationCallback=false}
+01-01 13:24:21.273  1417  1417 I AiAiEcho: AppFetcherImpl onPackageChanged fr.boussole.bulle.
+01-01 13:24:21.274  1417  2178 I AiAiEcho: AppIndexer Package:[fr.boussole.bulle] UserProfile:[0] Enabled:[true].
+01-01 13:24:21.274  1417  2178 I AiAiEcho: AppFetcherImplV2 updateApps package:[fr.boussole.bulle], userId:[0], reason:[package is updated.].
+01-01 13:24:21.275  1183  1234 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[fr.boussole.bulle]
+01-01 13:24:21.640   564   584 W ziparchive: Unable to open '/data/app/~~rPIu-O--S3pXxigMsjrmDQ==/fr.boussole.bulle-zIaWZz2mrXaE59XZ58LX5w==/base.dm': No such file or directory
+01-01 13:24:21.672   564   584 I ActivityTaskManager: Displayed fr.boussole.bulle/.MainActivity for user 0: +2s168ms
+01-01 13:24:21.972   564   688 I ImeTracker: fr.boussole.bulle:7581ebf9: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+01-01 13:24:21.972   564   688 I ImeTracker: fr.boussole.bulle:7581ebf9: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-01 13:24:22.212  1383  1383 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=fr.boussole.bulle, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 13:24:22.561   564  2011 D CoreBackPreview: Window{843465d u0 Splash Screen fr.boussole.bulle EXITING}: Setting back callback null
+01-01 13:24:22.892   564  1591 W InputManager-JNI: Input channel object '843465d Splash Screen fr.boussole.bulle (client)' was disposed without first being removed with the input manager!
+01-01 13:24:22.975   564  2011 W PackageConfigPersister: App-specific configuration not found for packageName: fr.boussole.bulle and userId: 0
+01-01 13:24:23.720  1183  1191 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~rPIu-O--S3pXxigMsjrmDQ==/fr.boussole.bulle-zIaWZz2mrXaE59XZ58LX5w==/base.apk' with 1 weak references
+01-01 13:24:25.273   564   646 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=boussole://lier/... flg=0x10000000 pkg=fr.boussole.bulle cmp=fr.boussole.bulle/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:24:25.283   910   954 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{fr.boussole.bulle/fr.boussole.bulle.MainActivity}
+01-01 13:24:25.327   564   646 D CoreBackPreview: Window{ad9b8ed u0 fr.boussole.bulle/fr.boussole.bulle.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@68860f, mPriority=0, mIsAnimationCallback=false}
+01-01 13:24:28.768  3970  3970 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 13:24:28.780  3970  3970 I AndroidRuntime: Using default boot image
+01-01 13:24:28.780  3970  3970 I AndroidRuntime: Leaving lock profiling enabled
+01-01 13:24:29.012  3970  3970 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 13:24:30.271  3970  3970 D AndroidRuntime: Shutting down VM
+01-01 13:24:31.645   564  2013 D CoreBackPreview: Window{ad9b8ed u0 fr.boussole.bulle/fr.boussole.bulle.MainActivity}: Setting back callback null
+01-01 13:24:31.646   564   646 W InputManager-JNI: Input channel object 'ad9b8ed fr.boussole.bulle/fr.boussole.bulle.MainActivity (client)' was disposed without first being removed with the input manager!
+01-01 13:24:32.019   564   688 I ImeTracker: fr.boussole.bulle:8a6e2059: onRequestHide at ORIGIN_SERVER reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR fromUser false
+01-01 13:24:32.156  1383  1383 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=fr.boussole.bulle, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+01-01 13:24:32.166   564   818 W PackageConfigPersister: App-specific configuration not found for packageName: fr.boussole.bulle and userId: 0
+01-01 13:24:32.258  3877  3877 I ImeTracker: fr.boussole.bulle:8a6e2059: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+01-01 13:24:32.468   564   818 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=fr.boussole.bulle/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+01-01 13:24:32.469   910   954 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{fr.boussole.bulle/fr.boussole.bulle.MainActivity}
+01-01 13:24:35.262  4053  4053 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 13:24:35.276  4053  4053 I AndroidRuntime: Using default boot image
+01-01 13:24:35.279  4053  4053 I AndroidRuntime: Leaving lock profiling enabled
+01-01 13:24:35.552  4053  4053 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 13:24:35.935   564  1916 W NotificationService: Toast already killed. pkg=fr.boussole.bulle token=android.os.BinderProxy@caf6490
+01-01 13:24:36.658  4053  4053 D AndroidRuntime: Shutting down VM
+01-01 13:24:37.601   564   579 I ActivityManager: Background started FGS: Allowed [callingPackage: fr.boussole.bulle; callingUid: 10209; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=fr.boussole.bulle/.BubbleService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+01-01 13:24:38.575  3877  4126 I cr_VariationsUtils: Failed reading seed file "/data/user/0/fr.boussole.bulle/app_webview/variations_seed_new"
+01-01 13:24:38.576  3877  4126 I cr_VariationsUtils: Failed reading seed file "/data/user/0/fr.boussole.bulle/app_webview/variations_seed"
+01-01 13:24:39.077   564   597 I ActivityManager: Start proc 4129:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {fr.boussole.bulle/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 13:24:40.741   564  1916 W AppOps  : Noting op not finished: uid 10209 pkg fr.boussole.bulle code 24 startTime of in progress event=1798809880734
+01-01 13:24:40.830   564  2013 D CoreBackPreview: Window{b62e19 u0 fr.boussole.bulle}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2e97fbc, mPriority=0, mIsAnimationCallback=false}
+01-01 13:24:41.081   564  1586 D CoreBackPreview: Window{6c39aea u0 fr.boussole.bulle}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b353e66, mPriority=0, mIsAnimationCallback=false}
+01-01 13:24:41.604  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-LARGE 268", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:24:41.679  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-LARGE 268", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:24:44.550  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 0.7 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:24:45.976   564   584 V WindowManager:         {WCT{RemoteToken{250f6ec Task{f0b3ec2 #8 type=standard A=10209:fr.boussole.bulle}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xe1a433e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+01-01 13:24:47.807  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 5.3 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:24:48.002  1183  1191 W s.nexuslauncher: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~rPIu-O--S3pXxigMsjrmDQ==/fr.boussole.bulle-zIaWZz2mrXaE59XZ58LX5w==/base.apk' with 1 weak references
+01-01 13:24:49.135  1353  1368 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~rPIu-O--S3pXxigMsjrmDQ==/fr.boussole.bulle-zIaWZz2mrXaE59XZ58LX5w==/base.apk' with 1 weak references
+01-01 13:24:50.822  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 18.4 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:24:53.438   564  1013 W AppOps  : Noting op not finished: uid 10209 pkg fr.boussole.bulle code 24 startTime of in progress event=1798809887430
+01-01 13:24:53.442   564  1013 W WindowManager: App fr.boussole.bulle has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+01-01 13:24:53.454   564   818 D CoreBackPreview: Window{d5031fc u0 fr.boussole.bulle}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d788f0b, mPriority=0, mIsAnimationCallback=false}
+01-01 13:24:53.455   564   818 W WindowManager: App fr.boussole.bulle has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+01-01 13:24:53.904  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 18.8 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:24:54.124   564  2013 D CoreBackPreview: Window{d5031fc u0 fr.boussole.bulle}: Setting back callback null
+01-01 13:24:54.128   564   818 W InputManager-JNI: Input channel object 'd5031fc fr.boussole.bulle (client)' was disposed without first being removed with the input manager!
+01-01 13:24:56.873  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 18.4 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:01.036  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 13.5 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:02.770  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-SONNE -1", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:03.024  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 5.3 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:04.005  3877  4391 I fr.boussole.bulle: ESSAI-SON -1 20727 20727
+01-01 13:25:06.044  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 6.3 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:09.238  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 4.9 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:12.174  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 5.0 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:15.047  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 11.2 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:16.437  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-SONNE 1", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:17.564  3877  4588 I fr.boussole.bulle: ESSAI-SON 1 19845 19845
+01-01 13:25:18.068  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 9.6 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:21.094  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 12.3 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:24.079  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 10.0 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:27.176  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 13.5 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:30.175  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 12.7 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:33.184  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 12.3 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:36.175  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 13.5 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:37.726  3877  3877 I chromium: [INFO:CONSOLE(21)] "ESSAI-FERME 5 100 cross", source: https://nefaste13.github.io/Appli-crypto/ (21)
+01-01 13:25:37.726  3877  3877 I chromium: [INFO:CONSOLE(21)] "ESSAI-FERME 6 100 cross", source: https://nefaste13.github.io/Appli-crypto/ (21)
+01-01 13:25:37.726  3877  3877 I chromium: [INFO:CONSOLE(21)] "ESSAI-FERME 7 100 cross", source: https://nefaste13.github.io/Appli-crypto/ (21)
+01-01 13:25:39.152  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 14.0 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:42.219  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 19.1 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:45.215  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 19.3 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:47.874  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-LARGE 268", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:48.253  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 18.8 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:51.086  1353  1368 W gle.android.gms: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~rPIu-O--S3pXxigMsjrmDQ==/fr.boussole.bulle-zIaWZz2mrXaE59XZ58LX5w==/base.apk' with 1 weak references
+01-01 13:25:51.256  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 13.0 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:52.459  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-LARGE 268", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:52.460  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-SONNE 1", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:53.634  3877  4738 I fr.boussole.bulle: ESSAI-SON 1 19845 19845
+01-01 13:25:54.275  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 17.3 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:56.640  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-LARGE 356", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:57.284  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 16.0 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:25:59.877   564  1587 I WindowManager: finishDrawing of orientation change: Window{6c39aea u0 fr.boussole.bulle} 367ms
+01-01 13:26:00.042   564  1987 I WindowManager: finishDrawing of orientation change: Window{b62e19 u0 fr.boussole.bulle} 532ms
+01-01 13:26:00.468  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 9.9 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:03.330  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 6.7 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:04.585   564  1585 I WindowManager: finishDrawing of orientation change: Window{6c39aea u0 fr.boussole.bulle} 284ms
+01-01 13:26:04.941   564   579 I WindowManager: finishDrawing of orientation change: Window{b62e19 u0 fr.boussole.bulle} 640ms
+01-01 13:26:06.277  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 5.6 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:09.299  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 13.6 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:12.304  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 13.7 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:15.310  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 17.0 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:18.341  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 19.1 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:21.352  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 19.6 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:24.352  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 18.3 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:27.379  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 18.2 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:30.381  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 19.7 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:33.201  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-SONNE 1", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:33.390  3877  3877 I chromium: [INFO:CONSOLE(22)] "ESSAI-VITESSE 18.9 par s, visible", source: https://nefaste13.github.io/Appli-crypto/ (22)
+01-01 13:26:34.360  3877  4836 I fr.boussole.bulle: ESSAI-SON 1 19845 19845
+01-01 13:26:34.413   564  2012 W AppOps  : Noting op not finished: uid 10209 pkg fr.boussole.bulle code 24 startTime of in progress event=1798809887430
+01-01 13:26:34.415   564  2012 W WindowManager: App fr.boussole.bulle has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+01-01 13:26:34.418   564  2012 D CoreBackPreview: Window{f5facd u0 fr.boussole.bulle}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1594693, mPriority=0, mIsAnimationCallback=false}
+01-01 13:26:34.419   564  2012 W WindowManager: App fr.boussole.bulle has a system alert window (type = 2038) with FLAG_NOT_TOUCHABLE and LayoutParams.alpha = 1.00 > 0.80, setting alpha to 0.80 to let touches pass through (if this is isn't desirable, remove flag FLAG_NOT_TOUCHABLE).
+01-01 13:26:35.946   564  1009 D CoreBackPreview: Window{f5facd u0 fr.boussole.bulle}: Setting back callback null
+01-01 13:26:35.978   564  1009 W InputManager-JNI: Input channel object 'f5facd fr.boussole.bulle (client)' was disposed without first being removed with the input manager!
+01-01 13:26:36.052   564   579 D CoreBackPreview: Window{6c39aea u0 fr.boussole.bulle}: Setting back callback null
+01-01 13:26:36.077   564  1987 W InputManager-JNI: Input channel object '6c39aea fr.boussole.bulle (client)' was disposed without first being removed with the input manager!
+01-01 13:26:36.106   564  1987 D CoreBackPreview: Window{b62e19 u0 fr.boussole.bulle}: Setting back callback null
+01-01 13:26:36.134   564  1987 W InputManager-JNI: Input channel object 'b62e19 fr.boussole.bulle (client)' was disposed without first being removed with the input manager!
